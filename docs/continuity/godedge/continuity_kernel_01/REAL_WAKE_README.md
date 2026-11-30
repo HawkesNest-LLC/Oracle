@@ -38,7 +38,13 @@ On Windows, the Python command may be `py` rather than `python3`. If you don't w
 
 ## Real execution receipt in this package
 
-The `run/` directory contains a real artifact, its SQLite event ledger, captured readback, a local HTTP status JSON response and a static copy of the local UI. It was executed against the actual public issue and PR states as captured on November 30, 2026, not against invented GitHub records. See `LOCAL_EXECUTION_RECEIPT.md` for tests, hashes and limitations.
+The `run/` directory contains two real status-report artifacts, its SQLite event ledger, two captured GitHub readbacks, the local HTTP status JSON response and a static copy of the local UI. It was executed against the actual public issue and PR states as captured on November 30, 2026, not against invented GitHub records. See `LOCAL_EXECUTION_RECEIPT.md` for tests, hashes and limitations.
+
+## Convenience launchers
+
+- `RUN_LIVE_LOCAL.sh` (Mac/Linux) and `RUN_LIVE_WINDOWS.bat` (Windows) run **a fresh public GitHub API readback** and start a loopback-only local page. They do not silently replace a failed live read with old data. A working Python installation and internet are required. Windows launcher was **not executed** in this Linux sandbox.
+- For offline review of an already captured actual GitHub status, use the `--snapshot` command above. Offline review does not refresh GitHub.
+- Neither launcher installs an always-on service, opens your firewall, or makes your iPhone connect to the computer.
 
 ## Boundaries
 
