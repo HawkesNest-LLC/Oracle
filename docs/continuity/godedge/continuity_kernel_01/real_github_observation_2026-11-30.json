@@ -1,0 +1,29 @@
+{
+  "repository": "HawkesNest-LLC/Oracle",
+  "observed_at": "2026-11-30T23:27:55Z",
+  "transport": "connected_github_readback",
+  "sources": [
+    {
+      "kind": "issue",
+      "number": 46,
+      "url": "https://github.com/HawkesNest-LLC/Oracle/issues/46",
+      "title": "OPERATION FIRST WAKE | Gemini + Claude | 10 actions to deliver end-to-end continuity",
+      "state": "open",
+      "draft": null,
+      "merged": null,
+      "head_sha": null,
+      "updated_at": "2026-11-30T02:32:40Z"
+    },
+    {
+      "kind": "pull_request",
+      "number": 47,
+      "url": "https://github.com/HawkesNest-LLC/Oracle/pull/47",
+      "title": "FIRST WAKE | Synthetic correction, interruption recovery, and verified private-draft receipt",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head_sha": "29dcc637c26120c50d9a4955a30ffdd0728031eb",
+      "updated_at": "2026-11-30T23:04:25Z"
+    }
+  ]
+}
