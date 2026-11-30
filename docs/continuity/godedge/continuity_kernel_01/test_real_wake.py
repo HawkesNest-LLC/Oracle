@@ -51,6 +51,13 @@ class RealWakeTests(unittest.TestCase):
         finally:
             c.close()
 
+    def test_first_run_creates_missing_database_parent(self):
+        missing = self.folder / 'brand_new' / 'nested' / 'continuity.sqlite'
+        result = run_once(str(missing), self.out, self.observation)
+        self.assertEqual(result['status'], 'COMPLETE')
+        self.assertTrue(missing.is_file())
+        self.assertEqual(latest_status(str(missing))['status'], 'VERIFIED')
+
     def test_fresh_process_can_recover_ledger_receipt(self):
         result = run_once(self.db, self.out, self.observation)
         recovered = latest_status(self.db)
