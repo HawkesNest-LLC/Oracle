@@ -199,6 +199,14 @@ def _report(snapshot, capture_id, task_id):
     ]) + '\n'
 
 
+def _ensure_ledger_path(db_path):
+    path = Path(db_path).expanduser().absolute()
+    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    if path.is_symlink():
+        raise EvidenceError('symlink ledger path refused')
+    return str(path)
+
+
 def run_once(db_path, output_dir, observation):
     snapshot = verified_observation(observation)
     cap = digest(canonical(snapshot))
@@ -210,7 +218,7 @@ def run_once(db_path, output_dir, observation):
     file = outdir / f'{task_id}.md'
     data = _report(snapshot, cap, task_id).encode('utf-8')
     file_sha = digest(data)
-    db = connect(db_path)
+    db = connect(_ensure_ledger_path(db_path))
     try:
         if not verify(db):
             raise EvidenceError('chain verification failed; refusing to execute')
@@ -263,7 +271,7 @@ def run_once(db_path, output_dir, observation):
 
 
 def latest_status(db_path):
-    db = connect(db_path)
+    db = connect(_ensure_ledger_path(db_path))
     try:
         if not verify(db):
             return {'status': 'BLOCKED', 'error': 'ledger hash chain invalid'}
