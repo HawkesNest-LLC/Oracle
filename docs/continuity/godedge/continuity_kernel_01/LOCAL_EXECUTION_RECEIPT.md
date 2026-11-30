@@ -10,7 +10,7 @@
 
 ```text
 python3 -m unittest discover -v
-20 tests ran, 20 passed (0.081s)
+21 tests ran, 21 passed (0.110s)
 
 python3 real_wake.py --db /mnt/data/oracle_real_wake/run/continuity.sqlite run --snapshot real_github_observation_2026-11-30.json --output /mnt/data/oracle_real_wake/run/reports
 status: COMPLETE
@@ -39,4 +39,4 @@ HTTP POST http://127.0.0.1:8791/api/status -> 405 (write refused)
 
 ## Evidentiary limits
 
-The status receipt verifies the local artifact and the internal SQLite chain. It does not prove the author identity of issue contents, prove GitHub's content against a signed transparency log, establish LLM memory quality, show that the actual ORACLE server is functioning, or show iPhone acceptance. Synthetic unit fixtures are used for failure-mode tests; the **observed production-source report itself uses real GitHub records**.
+A subsequent validation additionally confirmed a fresh run creates its nested SQLite database directory without manual preparation. The status receipt verifies the local artifact and the internal SQLite chain. It does not prove the author identity of issue contents, prove GitHub's content against a signed transparency log, establish LLM memory quality, show that the actual ORACLE server is functioning, or show iPhone acceptance. Synthetic unit fixtures are used for failure-mode tests; the **observed production-source report itself uses real GitHub records**.
