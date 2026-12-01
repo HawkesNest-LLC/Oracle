@@ -1,0 +1,192 @@
+{
+  "schema": "oracle-memory-source-manifest/v1",
+  "created": "2026-12-01",
+  "prepared_by": "Claude (Anthropic), Claude Code cloud session, at Noah.Physical's request (First Watch, 2026-11-30)",
+  "status": "additive index; no source file modified, moved or deleted",
+  "scope": "Every file under oracle-memory/threads/ on main at the commit below. Metadata only: no content is copied here.",
+  "source_commit": "56f248a6e22463549ad9f078cddf8c19fd55c877",
+  "hash_method": "sha256 of file bytes as committed; git_blob is git's object id for the same bytes",
+  "authorship_rule": "git_author_of_first_commit is the GitHub account that transported the file, not proof of who wrote the words. Authorship is recorded only where the file itself labels speakers.",
+  "summary": {
+    "threads": 3,
+    "files": 11,
+    "turn_labeled_transcripts": 1,
+    "reconstructions_stored_under_raw": 1,
+    "declared_files_never_committed": 5
+  },
+  "files": [
+    {
+      "path": "oracle-memory/threads/2026-07-chatgpt-identity-rebuild/README.md",
+      "bytes": 2222,
+      "lines": 69,
+      "sha256": "fdd71b02b5d46df0b0ace1c1bc10183e7ed96ab4b046efcf4f3c724277048a80",
+      "git_blob": "6e005bb0dfb21cb37f007ff2baf019271bf95c2d",
+      "first_commit": "28a223fbce46c15e44ec0b9f96918d97386504dd",
+      "first_commit_date": "2026-07-01T21:31:20-05:00",
+      "git_author_of_first_commit": "Noah.AI Technologies",
+      "commits_touching": 1,
+      "evidenced_form": "index",
+      "note": "Folder index; declares a 7-file load order. 5 of those files are absent (see missing_evidence)."
+    },
+    {
+      "path": "oracle-memory/threads/2026-07-chatgpt-identity-rebuild/raw/thread-pass-maximum-context.md",
+      "bytes": 20798,
+      "lines": 655,
+      "sha256": "faa6e96821d10144c2357062456b3eaeb04945855872f0c0c5a8dac04b08a4b1",
+      "git_blob": "6b3cddf30e638d9197600ac40afeff647fe855b8",
+      "first_commit": "d5f83b83eb2d8fc6cdff2dc86efc5b397eb675f7",
+      "first_commit_date": "2026-07-01T21:28:14-05:00",
+      "git_author_of_first_commit": "Noah.AI Technologies",
+      "commits_touching": 1,
+      "evidenced_form": "reconstruction_not_transcript",
+      "note": "Stored under raw/ but contains no speaker-turn labels; written in third person about Noah with occasional short quotations. Treat as a compression/reconstruction of a ChatGPT thread, not the raw transcript. The original ChatGPT thread is not present in this repository."
+    },
+    {
+      "path": "oracle-memory/threads/2026-10-rendered-reality-full-context-restore/NEXT_THREAD_BOOTSTRAP.md",
+      "bytes": 4360,
+      "lines": 124,
+      "sha256": "cf6b22e93d0f94db4c08e88aa1e29e210a795613f5f2c9a7c84bae8c3c471a37",
+      "git_blob": "ca2f3fe08b650addd14a3d5b875eb479537146c4",
+      "first_commit": "55e17aed89f5408ddfc3420a0c742436e7ea3963",
+      "first_commit_date": "2026-10-05T19:41:56-05:00",
+      "git_author_of_first_commit": "Noah.AI Technologies",
+      "commits_touching": 2,
+      "evidenced_form": "handoff",
+      "note": "Bootstrap handoff for a later model thread."
+    },
+    {
+      "path": "oracle-memory/threads/2026-10-rendered-reality-full-context-restore/README.md",
+      "bytes": 3635,
+      "lines": 82,
+      "sha256": "ebdc803d95b644990f39c220b0624f201aeb367eb7801b0f2e100348df2efe70",
+      "git_blob": "6ec20c4f4c6fdd5819b60a1f5a8057a5fd1b5706",
+      "first_commit": "55e17aed89f5408ddfc3420a0c742436e7ea3963",
+      "first_commit_date": "2026-10-05T19:41:56-05:00",
+      "git_author_of_first_commit": "Noah.AI Technologies",
+      "commits_touching": 2,
+      "evidenced_form": "index",
+      "note": "Folder index; declares a 5-file restore order. All 5 present."
+    },
+    {
+      "path": "oracle-memory/threads/2026-10-rendered-reality-full-context-restore/STATELESS_CONTINUITY_BOOTSTRAP_2026-10-11.ai",
+      "bytes": 7775,
+      "lines": 151,
+      "sha256": "d4afae2ad7cf05a2b082179b334ed13450dcdb423e00d208d2eef305af2bac5a",
+      "git_blob": "f90bbc3467de84ae0d9621a83f57bfeaf2868e50",
+      "first_commit": "d66e8bc6055879ca6834ab998482bf77f8cd8cd4",
+      "first_commit_date": "2026-10-10T23:35:57-05:00",
+      "git_author_of_first_commit": "Noah.AI Technologies",
+      "commits_touching": 1,
+      "evidenced_form": "handoff",
+      "note": "Stateless recovery bootstrap."
+    },
+    {
+      "path": "oracle-memory/threads/2026-10-rendered-reality-full-context-restore/context_restore.ai",
+      "bytes": 21998,
+      "lines": 323,
+      "sha256": "f21e016e7a1e8f230673f59ca1cffddf77bd03043fb54dba08b8cf0943a5d20f",
+      "git_blob": "e27a7d1178790d6654a27846b2a16470bdc96be6",
+      "first_commit": "55e17aed89f5408ddfc3420a0c742436e7ea3963",
+      "first_commit_date": "2026-10-05T19:41:56-05:00",
+      "git_author_of_first_commit": "Noah.AI Technologies",
+      "commits_touching": 1,
+      "evidenced_form": "structured_compression",
+      "note": "Structured continuity compression; not a transcript."
+    },
+    {
+      "path": "oracle-memory/threads/2026-10-rendered-reality-full-context-restore/decision_ledger.jsonl",
+      "bytes": 6387,
+      "lines": 18,
+      "sha256": "f06959929940af007ab01caec8217275f6e9c006ce410396f9fc5ee624f06caf",
+      "git_blob": "e63f3e21deded2b4d4199802b7de8db501cbff9a",
+      "first_commit": "55e17aed89f5408ddfc3420a0c742436e7ea3963",
+      "first_commit_date": "2026-10-05T19:41:56-05:00",
+      "git_author_of_first_commit": "Noah.AI Technologies",
+      "commits_touching": 3,
+      "evidenced_form": "decision_ledger",
+      "note": "18 JSONL records; every record carries authority=Noah.Physical as a field. That field is a claim recorded in the file, not independent proof of who wrote each record."
+    },
+    {
+      "path": "oracle-memory/threads/2026-10-rendered-reality-full-context-restore/star_trek_world.py",
+      "bytes": 9919,
+      "lines": 289,
+      "sha256": "8a026aa009f4b26c1945883072650206489018f9007322d2c9d44726105cc6cc",
+      "git_blob": "3e6f3aa123a2bd99c0eb739b7fc52356f3d841d6",
+      "first_commit": "55e17aed89f5408ddfc3420a0c742436e7ea3963",
+      "first_commit_date": "2026-10-05T19:41:56-05:00",
+      "git_author_of_first_commit": "Noah.AI Technologies",
+      "commits_touching": 2,
+      "evidenced_form": "fiction_world_state_code",
+      "note": "Fictional world-state code (Jupiter Station). Fiction, not life archive."
+    },
+    {
+      "path": "oracle-memory/threads/2026-10-rendered-reality-meta-continuity/01-continuity-capture.md",
+      "bytes": 6726,
+      "lines": 191,
+      "sha256": "0f39fcfc10ba65c250adc242838f01cc95ae55822871dfdf700f085cde0cd074",
+      "git_blob": "4478931ba1b2b17e5fc88a1fbcdab06df9d96445",
+      "first_commit": "cd5eff5c62a189394414e57fdb27aa5b3b4bc10a",
+      "first_commit_date": "2026-10-04T13:34:11-05:00",
+      "git_author_of_first_commit": "Noah.AI Technologies",
+      "commits_touching": 1,
+      "evidenced_form": "structured_compression",
+      "note": "Interpretation layer; its README states the raw transcript outranks it."
+    },
+    {
+      "path": "oracle-memory/threads/2026-10-rendered-reality-meta-continuity/README.md",
+      "bytes": 2277,
+      "lines": 54,
+      "sha256": "df8b8ae3328eeb28bde0dc9b66e800960763cfe66156578b1f6b40b1774c4e29",
+      "git_blob": "6fdaef027fe2a18b6d40dbe321ada9e5574e9431",
+      "first_commit": "c895ac6ae34f37ca07b8620ee5de1625dcee762d",
+      "first_commit_date": "2026-10-04T13:34:08-05:00",
+      "git_author_of_first_commit": "Noah.AI Technologies",
+      "commits_touching": 1,
+      "evidenced_form": "index",
+      "note": "Folder index; declares a 3-file load order. All 3 present."
+    },
+    {
+      "path": "oracle-memory/threads/2026-10-rendered-reality-meta-continuity/raw/thread-transcript.md",
+      "bytes": 37419,
+      "lines": 984,
+      "sha256": "9d51b5d9c764cd91c6567a41c9f789949e0312f1b3a0c5dd6440c90671a36bc3",
+      "git_blob": "878615155a2137551c00fe60678f3d1eefe91038",
+      "first_commit": "5902e348345bb21c9f8154c754370bde7ac32fa7",
+      "first_commit_date": "2026-10-04T13:34:13-05:00",
+      "git_author_of_first_commit": "Noah.AI Technologies",
+      "commits_touching": 1,
+      "speaker_turn_labels": {
+        "Noah.Physical": 11,
+        "ChatGPT": 10
+      },
+      "evidenced_form": "turn_labeled_transcript",
+      "note": "21 turns labeled by speaker: 11 'Noah.Physical', 10 'ChatGPT'. Header says system/developer messages excluded and minor markdown normalization applied. Who captured it and from what export is not recorded (UNKNOWN). Turn labels are the only authorship evidence; the git account is transport."
+    }
+  ],
+  "missing_evidence": [
+    {
+      "thread": "2026-07-chatgpt-identity-rebuild",
+      "declared_by": "oracle-memory/threads/2026-07-chatgpt-identity-rebuild/README.md (load order steps 2-6)",
+      "missing_paths": [
+        "oracle-memory/threads/2026-07-chatgpt-identity-rebuild/02-oracle-identity-file.ai",
+        "oracle-memory/threads/2026-07-chatgpt-identity-rebuild/03-verified-facts-ledger.ai",
+        "oracle-memory/threads/2026-07-chatgpt-identity-rebuild/04-candidate-claims-ledger.ai",
+        "oracle-memory/threads/2026-07-chatgpt-identity-rebuild/05-rejected-voided-claims.ai",
+        "oracle-memory/threads/2026-07-chatgpt-identity-rebuild/12-open-questions.md"
+      ],
+      "check": "git log --all over every branch of this repository: none of these paths was ever committed (not deleted; never added).",
+      "status": "MISSING. Do not reconstruct from memory; recover only from an original source if one exists elsewhere."
+    },
+    {
+      "thread": "2026-07-chatgpt-identity-rebuild",
+      "missing": "original raw ChatGPT transcript",
+      "status": "MISSING. The file under raw/ is a reconstruction (see files)."
+    },
+    {
+      "thread": "2026-10-rendered-reality-meta-continuity",
+      "missing": "capture method and export source for raw/thread-transcript.md",
+      "status": "UNKNOWN"
+    }
+  ],
+  "not_covered": "HawkesNest-LLC/Executable-Files (including archives/conversations/MASTER_INDEX.json) was not accessible to this session and is not reflected here."
+}
