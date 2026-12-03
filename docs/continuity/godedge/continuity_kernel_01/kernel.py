@@ -5,16 +5,29 @@ def digest(x): return hashlib.sha256(canon(x).encode()).hexdigest()
 def connect(path=DB):
  c=sqlite3.connect(path)
  c.execute('CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, ts TEXT, kind TEXT, claim_id TEXT, payload TEXT, prev_hash TEXT, event_hash TEXT)')
+ c.execute("CREATE UNIQUE INDEX IF NOT EXISTS one_firstwake_completion ON events(claim_id) WHERE kind='TASK_COMPLETE'")
  c.commit();return c
 def append(c,kind,claim_id,payload):
- if kind not in ('SOURCE','CLAIM','CORRECTION','APPROVAL','RETRACTION','TEST'): raise ValueError('invalid event kind')
+ allowed=('SOURCE','CLAIM','CORRECTION','APPROVAL','RETRACTION','TEST',
+          'TASK_REQUEST','TASK_CORRECTION','TASK_RELAY','TASK_COMPLETE')
+ if kind not in allowed:raise ValueError('invalid event kind')
+ if not isinstance(payload,dict):raise TypeError('event payload must be a dictionary')
+ # Historical approval actor-string guard. This is NOT authentication.
  if kind=='APPROVAL' and payload.get('actor')!='Noah.Physical':raise PermissionError('human approval required')
- prev=c.execute('SELECT event_hash FROM events ORDER BY id DESC LIMIT 1').fetchone()
- prev=prev[0] if prev else 'GENESIS'
- ts=datetime.datetime.now(datetime.timezone.utc).isoformat()
- e={'ts':ts,'kind':kind,'claim_id':claim_id,'payload':payload,'prev_hash':prev}
- h=digest(e)
- c.execute('INSERT INTO events(ts,kind,claim_id,payload,prev_hash,event_hash) VALUES(?,?,?,?,?,?)',(ts,kind,claim_id,canon(payload),prev,h));c.commit();return h
+ c.execute('BEGIN IMMEDIATE')
+ try:
+  if not verify(c):raise ValueError('event chain invalid; refusing append')
+  prev=c.execute('SELECT event_hash FROM events ORDER BY id DESC LIMIT 1').fetchone()
+  prev=prev[0] if prev else 'GENESIS'
+  ts=datetime.datetime.now(datetime.timezone.utc).isoformat()
+  e={'ts':ts,'kind':kind,'claim_id':claim_id,'payload':payload,'prev_hash':prev}
+  h=digest(e)
+  c.execute('INSERT INTO events(ts,kind,claim_id,payload,prev_hash,event_hash) VALUES(?,?,?,?,?,?)',(ts,kind,claim_id,canon(payload),prev,h))
+  c.commit()
+  return h
+ except Exception:
+  c.rollback()
+  raise
 def verify(c):
  prev='GENESIS'
  for ts,kind,cid,p,ph,eh in c.execute('SELECT ts,kind,claim_id,payload,prev_hash,event_hash FROM events ORDER BY id'):
