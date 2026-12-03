@@ -57,3 +57,14 @@ New future episodes should start after the completed homecoming, or explicitly d
 - **Real-world limits:** User-reported parallel threads are not proof of live cross-agent synchronization. No external agents are deemed to have received a message simply because an issue was created.
 - **Crew handoff:** [GitHub issue #40](https://github.com/HawkesNest-LLC/Oracle/issues/40), a published dispatch for optional retrieval, not evidence of agent receipt.
 - **Exclusion:** Does not automatically promote prior stardate 42069 / 42069.1 scenes or rewrite established 2397 chronology.
+
+
+### FNN: The Captain Who Refused to Forget (December 2, 2026)
+
+[**Read the full 60-minute-format Federation News Network special**](2397_FNN_THE_CAPTAIN_WHO_REFUSED_TO_FORGET_60_MINUTE_SPECIAL_CANON_2026-12-02.md).
+
+- **Length and format:** 10,408 words, ten timed broadcast segments, with Jake Sisko interviewing Captain Noah Hawkes and Commander Reginald Barclay; appearances by Ashley, Ellie, Brakk, Sorev, and Nera.
+- **Canon authority:** Noah.Physical explicitly approved the underlying 110-question Noah-and-Reg conversation as an actual in-universe interview on December 2, 2026, then explicitly instructed publication of this FNN dramatization. The complete underlying dialogue remains indexed by its private creator-approval record; the full adapted FNN transcript is public here.
+- **Themes:** family, memory, friendship, authorship, holographic identity, the 2395 catastrophe, the eleven-second unknown, synthetic rights, governed intelligence, and the joy of living and writing.
+- **Continuity:** Active era 2397. Commander Reg is Reginald Barclay, not the retired REG-420 designation. Sloan remains separate. The missing eleven seconds remain unknown. Captain Ashley independently commands Jupiter Station.
+- **Public/private boundary:** This link publishes the fictional broadcast script; the creator's separate private canon records and personal research records are not published by this index update.
