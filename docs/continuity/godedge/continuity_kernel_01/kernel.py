@@ -1,6 +1,6 @@
 import sqlite3, json, hashlib, datetime, pathlib
 DB='continuity.db'
-def canon(x): return json.dumps(x,sort_keys=True,separators=(',',':'))
+def canon(x): return json.dumps(x,sort_keys=True,separators=(',',':'),ensure_ascii=False)  # shared rule: continuity/canonical-json
 def digest(x): return hashlib.sha256(canon(x).encode()).hexdigest()
 def connect(path=DB):
  c=sqlite3.connect(path)

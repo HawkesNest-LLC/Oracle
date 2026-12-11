@@ -18,7 +18,8 @@ SCHEMA_VERSION = 1
 
 
 def canonical(obj: object) -> str:
-    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    # Shared rule, see continuity/canonical-json/README.md: keep non-ASCII as UTF-8.
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 
 
 def entry_hash(prev_hash: str, payload: dict) -> str:
