@@ -10,7 +10,10 @@ CLAIMS = {"token_id": "T1", "key_id": "test-key", "human_identity_claim": "Noah.
 class AuthorizationTests(unittest.TestCase):
     def setUp(self):
         self.gate = AuthorizationGate({"test-key": KEY})
-        self.token = make_synthetic_token(KEY, CLAIMS)
+        # Each test gets its own copy of the claims. Without the copy, a test that
+        # edits its token (test_missing_field deletes "nonce") also edits CLAIMS,
+        # and every test that runs after it fails as DENY_MALFORMED.
+        self.token = make_synthetic_token(KEY, deepcopy(CLAIMS))
     def test_valid_synthetic(self):
         self.assertEqual(self.gate.evaluate(self.token, ACTION, NOW), "ALLOW_SYNTHETIC")
     def test_tampered_claim(self):
@@ -45,6 +48,12 @@ class AuthorizationTests(unittest.TestCase):
         self.assertEqual(self.gate.evaluate(token, ACTION, NOW), "DENY_IDENTITY_CLAIM")
     def test_digest_mismatch(self):
         self.assertEqual(self.gate.evaluate(self.token, {**ACTION, "action_digest": sha256({"operation": "send"})}, NOW), "DENY_ACTION_MISMATCH")
+    def test_fixture_is_not_shared(self):
+        # Regression guard for the shared-fixture bug found 2026-12-07.
+        del self.token["claims"]["nonce"]
+        self.token["claims"]["scope"] = "SEND"
+        self.assertIn("nonce", CLAIMS)
+        self.assertEqual(CLAIMS["scope"], "DRAFT_ONLY")
     def test_invalid_time(self):
         token = make_synthetic_token(KEY, {**CLAIMS, "issued_at": "not-a-date"})
         self.assertEqual(self.gate.evaluate(token, ACTION, NOW), "DENY_MALFORMED")
