@@ -1,0 +1,7 @@
+function run(){
+let seed=20261215;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const methods=["recent","temporal","governed","equivalent_event_replay"];let totals={},n=2000;for(const m of methods)totals[m]={current:0,history:0,provenance:0,correction:0,drift:0};
+for(let h=0;h<n;h++){let old=Math.floor(rand()*100000),now=old+1,fix=old+2;let events=[{id:0,t:0,v:old,approved:true,branch:0},{id:1,t:1,v:now,approved:true,branch:0},{id:2,t:0,v:fix,approved:true,branch:0,correction:true}];for(let j=0;j<8;j++)events.push({id:j+3,t:Math.floor(rand()*2),v:old+3+j,approved:rand()<.5,branch:1});events.push({id:11,t:1,v:old,approved:false,branch:0});let truth=[events[1],events[2]];
+for(const m of methods){let pool=events.filter(e=>e.branch===0);if(m!=="recent")pool=pool.filter(e=>e.approved);let answers=[1,0].map(t=>{let a=pool.filter(e=>e.t<=t);if(m==="recent")return a.at(-1);return a.sort((x,y)=>y.t-x.t||y.id-x.id)[0]});let r=totals[m];r.current+=Number(answers[0].v===truth[0].v);r.history+=Number(answers[1].v===truth[1].v);r.provenance+=answers.reduce((s,e,i)=>s+Number(e.id===truth[i].id),0);r.correction+=Number(answers[1].id===2);r.drift+=answers.reduce((s,e,i)=>s+Number(e.v!==truth[i].v),0)}
+}for(const r of Object.values(totals)){for(const k of Object.keys(r))r[k]/=n*(["provenance","drift"].includes(k)?2:1)}return {n,seed:20261215,totals}}
+console.log(JSON.stringify(run(),null,2));
