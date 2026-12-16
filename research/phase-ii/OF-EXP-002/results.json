@@ -1,0 +1,34 @@
+{
+  "n": 2000,
+  "seed": 20261215,
+  "totals": {
+    "recent": {
+      "current": 0,
+      "history": 1,
+      "provenance": 0.5,
+      "correction": 1,
+      "drift": 0.5
+    },
+    "temporal": {
+      "current": 1,
+      "history": 1,
+      "provenance": 1,
+      "correction": 1,
+      "drift": 0
+    },
+    "governed": {
+      "current": 1,
+      "history": 1,
+      "provenance": 1,
+      "correction": 1,
+      "drift": 0
+    },
+    "equivalent_event_replay": {
+      "current": 1,
+      "history": 1,
+      "provenance": 1,
+      "correction": 1,
+      "drift": 0
+    }
+  }
+}
