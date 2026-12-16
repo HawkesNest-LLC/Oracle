@@ -1,0 +1,2 @@
+# Execution receipt
+Executed JavaScript run() in isolated tool runtime, seed 20261215, 50000 development and 50000 test cases. Assertion joint Brier and cost lower than marginal independence passed. Code commit ce1ba7e70d880a0e52daa29df343f787b5684e94; results commit 0f1bac76f5f6a4dba7216e913c6b38c601f23e63. Run locally with node replicate.js. Separate implementation, not independent investigator. No SHA-256 or environment version captured. No external paid compute requested.
