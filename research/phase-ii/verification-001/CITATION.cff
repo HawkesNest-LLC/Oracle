@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this verification package and the original manuscript."
+title: "Operation Forever: Scientific Verification 001"
+authors:
+  - family-names: Hawkes
+    given-names: Noah
+version: "1.0"
+date-released: 2026-12-15
+repository-code: "https://github.com/HawkesNest-LLC/Oracle"
+type: software
