@@ -1,4 +1,4 @@
-# Operation Convergence v0.1 (review candidate)
+# Operation Convergence v0.1.1 (review candidate)
 
 Local, zero-cost continuity pilot on ORACLE Eternal First Light at commit
 `50e6542d9eafff4f0881958d9bdb9ff152d326f9`. No existing files modified.
@@ -69,3 +69,8 @@ python -m unittest discover -s oracle-eternal/tests -v
 python -m unittest discover -s oracle-eternal/convergence -p 'test_*.py' -v
 ```
 Independent verification is pending. See `EXECUTION_RECEIPT.md`.
+
+Revision 0.1.1: matching source references and exact content hashes are suppressed
+together on revocation; known local-only aliases also suppress transport. This
+is conservative and cannot recognize paraphrased or transformed copies.
+See REVISION_0.1.1.md.

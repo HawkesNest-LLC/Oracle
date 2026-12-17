@@ -85,7 +85,16 @@ class Store:
         if visibility not in ("PUBLIC_SAFE","LOCAL_ONLY"): raise ValueError("invalid visibility")
         if visibility=="PUBLIC_SAFE" and policy.classify(body,"research-review",[source])["label"]!="PUBLIC_SAFE":
             raise ValueError("source classification requires review")
-        return self._append("source",{"ref":source,"body":body,"sha256":hashlib.sha256(body.encode()).hexdigest(),"visibility":visibility})
+        sha=hashlib.sha256(body.encode()).hexdigest()
+        rows=self.rows()
+        revoked=self._revoked(rows)
+        if any(r["kind"]=="source" and r["seq"] in revoked and
+               (r["data"]["ref"]==source or r["data"]["sha256"]==sha) for r in rows):
+            raise ValueError("revoked source or exact copy")
+        if visibility=="PUBLIC_SAFE" and any(r["kind"]=="source" and r["data"]["visibility"]=="LOCAL_ONLY" and
+               (r["data"]["ref"]==source or r["data"]["sha256"]==sha) for r in rows):
+            raise ValueError("local-only source alias")
+        return self._append("source",{"ref":source,"body":body,"sha256":sha,"visibility":visibility})
     def claim(self, key, value, source, body, visibility="LOCAL_ONLY", replaces=None, dispute=False):
         validate_text(key); validate_text(value)
         if len(key)>128 or len(value)>4000: raise ValueError("claim bounds")
@@ -108,7 +117,12 @@ class Store:
             if source_seq in self._revoked(rows): raise ValueError("already revoked")
             return self._append("revoke",{"source":source_seq})
     @staticmethod
-    def _revoked(rows): return {r["data"]["source"] for r in rows if r["kind"]=="revoke"}
+    def _revoked(rows):
+        explicit={r["data"]["source"] for r in rows if r["kind"]=="revoke"}
+        sources={r["seq"]:r["data"] for r in rows if r["kind"]=="source"}
+        refs={sources[n]["ref"] for n in explicit}
+        hashes={sources[n]["sha256"] for n in explicit}
+        return {n for n,s in sources.items() if s["ref"] in refs or s["sha256"] in hashes}
     @staticmethod
     def _active(key,rows):
         claims=[r for r in rows if r["kind"]=="claim" and r["data"]["key"]==key]
@@ -124,7 +138,9 @@ class Store:
         hidden=False
         for seq,r in active.items():
             d=r["data"]; s=sources[d["source"]]
-            if d["source"] in revoked or (transport and s["visibility"]!="PUBLIC_SAFE"):
+            local_alias=any(r["kind"]=="source" and r["data"]["visibility"]=="LOCAL_ONLY" and
+                            (r["data"]["ref"]==s["ref"] or r["data"]["sha256"]==s["sha256"]) for r in current)
+            if d["source"] in revoked or (transport and (s["visibility"]!="PUBLIC_SAFE" or local_alias)):
                 hidden=True; continue
             candidates.append({"claim_id":seq,"key":key,"value":d["value"],"source_id":d["source"],
                 "source":s["ref"],"source_sha256":s["sha256"],"visibility":s["visibility"],"dispute":d["dispute"]})

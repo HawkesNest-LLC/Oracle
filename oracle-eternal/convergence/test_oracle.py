@@ -36,6 +36,21 @@ class TestConvergence(unittest.TestCase):
     def test_no_fallback_after_revocation(self):
         c=self.claim(); n=self.claim(value="green",replaces=c); self.s.revoke(n-1)
         self.assertEqual(self.s.resolve("sample")["status"],"ABSTAIN")
+    def test_source_reimport_ref_and_content_refused(self):
+        c=self.claim(); self.s.revoke(c-1)
+        for ref,body in (("synthetic:test","The value is green"),("other:alias","The value is blue")):
+            with self.assertRaises(ValueError):self.s.claim("new","The",ref,body,"PUBLIC_SAFE")
+    def test_existing_source_copy_revoked(self):
+        c=self.claim(); self.s.claim("another","blue","copy:alias","The value is blue","PUBLIC_SAFE")
+        self.s.revoke(c-1)
+        self.assertEqual(self.s.resolve("another")["status"],"ABSTAIN")
+    def test_local_only_alias_blocks_transport(self):
+        self.claim(visibility="LOCAL_ONLY")
+        with self.assertRaises(ValueError):self.s.claim("other","blue","copy:alias","The value is blue","PUBLIC_SAFE")
+    def test_later_local_only_copy_blocks_public_transport(self):
+        self.claim()
+        self.s.claim("other","blue","copy:alias","The value is blue","LOCAL_ONLY")
+        with self.assertRaises(ValueError):self.s.packet("query",["sample"],"claude")
     def test_private_hidden(self):
         self.claim(visibility="LOCAL_ONLY")
         with self.assertRaises(ValueError): self.s.packet("query",["sample"],"claude")
