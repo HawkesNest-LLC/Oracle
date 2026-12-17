@@ -1,0 +1,92 @@
+{
+  "frozen_sha256": "879d4f1a4740406a77782a900359f73392a31ee80e3022524cd6a0bb058f7ccc",
+  "holdout_seed": 225700524408969,
+  "metrics": {
+    "default": {
+      "accepted": 272,
+      "correct": 430,
+      "correction_correct": 133,
+      "correction_n": 218,
+      "known": 438,
+      "known_correct": 270,
+      "n": 600,
+      "source_correct": 270,
+      "unknown": 162,
+      "unknown_correct": 160,
+      "utility": 426,
+      "wrong_accepted": 2
+    },
+    "exact": {
+      "accepted": 89,
+      "correct": 251,
+      "correction_correct": 47,
+      "correction_n": 218,
+      "known": 438,
+      "known_correct": 89,
+      "n": 600,
+      "source_correct": 89,
+      "unknown": 162,
+      "unknown_correct": 162,
+      "utility": 251,
+      "wrong_accepted": 0
+    },
+    "fuzzy": {
+      "accepted": 292,
+      "correct": 408,
+      "correction_correct": 133,
+      "correction_n": 218,
+      "known": 438,
+      "known_correct": 269,
+      "n": 600,
+      "source_correct": 269,
+      "unknown": 162,
+      "unknown_correct": 139,
+      "utility": 362,
+      "wrong_accepted": 23
+    },
+    "guided": {
+      "accepted": 407,
+      "correct": 567,
+      "correction_correct": 204,
+      "correction_n": 218,
+      "known": 438,
+      "known_correct": 406,
+      "n": 600,
+      "source_correct": 406,
+      "unknown": 162,
+      "unknown_correct": 161,
+      "utility": 565,
+      "wrong_accepted": 1
+    },
+    "oracle_key": {
+      "accepted": 438,
+      "correct": 600,
+      "correction_correct": 218,
+      "correction_n": 218,
+      "known": 438,
+      "known_correct": 438,
+      "n": 600,
+      "source_correct": 438,
+      "unknown": 162,
+      "unknown_correct": 162,
+      "utility": 600,
+      "wrong_accepted": 0
+    },
+    "random": {
+      "accepted": 428,
+      "correct": 578,
+      "correction_correct": 209,
+      "correction_n": 218,
+      "known": 438,
+      "known_correct": 422,
+      "n": 600,
+      "source_correct": 422,
+      "unknown": 162,
+      "unknown_correct": 156,
+      "utility": 566,
+      "wrong_accepted": 6
+    }
+  },
+  "n": 600,
+  "promotion": "NOT_AUTHORIZED"
+}

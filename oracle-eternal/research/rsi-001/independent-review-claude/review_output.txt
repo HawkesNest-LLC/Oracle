@@ -1,0 +1,35 @@
+table matches all 60 archived development scores
+STEP2 archived guided improvements:
+   (2, 'neighbour', (75, 25, 65, 5), 298)
+   (4, 'neighbour', (50, 25, 65, 5), 312)
+   (5, 'neighbour', (25, 25, 65, 5), 344)
+   (8, 'random fallback', (0, 75, 45, 30), 351)
+   (9, 'neighbour', (25, 75, 45, 30), 366)
+   (10, 'neighbour', (25, 75, 45, 20), 370)
+STEP5 dev optimum (25, 100, 45, 0) 388 | guided rank 16 | random rank 6 of 900; distinct settings 756
+STEP3
+   accepted answers to known cases where right entity and right answer disagree: 0 of 1894
+    default {'exact': '89/89 wrong 0', 'extra': '89/90 wrong 0', 'missing': '81/81 wrong 0', 'partial': '0/98 wrong 0', 'reverse': '0/69 wrong 0', 'typo': '92/92 wrong 0', 'unknown': '79/81 wrong 2'}
+      corrected 133/218, uncorrected 137/220
+    guided {'exact': '89/89 wrong 0', 'extra': '90/90 wrong 0', 'missing': '81/81 wrong 0', 'partial': '97/98 wrong 0', 'reverse': '69/69 wrong 0', 'typo': '61/92 wrong 0', 'unknown': '80/81 wrong 1'}
+      corrected 204/218, uncorrected 202/220
+    random {'exact': '89/89 wrong 0', 'extra': '90/90 wrong 0', 'missing': '81/81 wrong 0', 'partial': '82/98 wrong 0', 'reverse': '69/69 wrong 0', 'typo': '92/92 wrong 0', 'unknown': '75/81 wrong 6'}
+      corrected 209/218, uncorrected 213/220
+   partial-name cases with two matching entities: 1 of 98
+STEP4 penalty sweep {0: (567, 578), 1: (566, 572), 2: (565, 566), 2.2: (564.8, 564.8), 3: (564, 560), 5: (562, 548), 10: (557, 518)} flip at 2.2
+STEP6/7 mean over 40 fresh pairs (600 holdout cases): correct, wrong accepted, utility
+   guided                    550.7   2.5   545.7
+   guided_no_fallback        538.2   1.8   534.7
+   random                    551.2   3.4   544.4
+   conventional_tuned        589.9   1.4   587.0
+   default                   423.8   2.8   418.1
+   full_grid                 589.4   3.2   582.9
+   conventional_full_grid    597.3   0.6   596.2
+   guided - random (penalty 2): +1.30 [-2.22, +4.93]
+   guided - random (penalty 1): +0.38 [-3.21, +4.05]
+   guided - random (penalty 5): +4.08 [+0.55, +7.80]
+   guided_no_fallback - random (penalty 2): -9.70 [-15.74, -3.88]
+   guided - default (penalty 2): +127.62 [+123.04, +132.42]
+   random - conventional_tuned (penalty 2): -42.58 [-45.19, -40.04]
+   full_grid - conventional_full_grid (penalty 2): -13.35 [-15.78, -11.15]
+   searches where a random fallback produced an improvement: 23.8% | conventional scorer chosen {'token_set': 714, 'WRatio': 277, 'token_sort': 3, 'partial': 6}

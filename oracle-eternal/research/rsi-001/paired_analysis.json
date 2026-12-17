@@ -1,0 +1,23 @@
+{
+  "default": {
+    "mean_utility_delta": 0.23166666666666666,
+    "exploratory_paired_bootstrap_95": [
+      0.18833333333333332,
+      0.275
+    ]
+  },
+  "random": {
+    "mean_utility_delta": -0.0016666666666666668,
+    "exploratory_paired_bootstrap_95": [
+      -0.03166666666666667,
+      0.03
+    ]
+  },
+  "fuzzy": {
+    "mean_utility_delta": 0.3383333333333333,
+    "exploratory_paired_bootstrap_95": [
+      0.2816666666666667,
+      0.40166666666666667
+    ]
+  }
+}
