@@ -1,0 +1,28 @@
+test_accepts_valid_record (test_engine.TestAtlas.test_accepts_valid_record) ... ok
+test_rejects_duplicate_path (test_engine.TestAtlas.test_rejects_duplicate_path) ... ok
+test_briefing_names_decisions_cost_and_next (test_engine.TestBriefing.test_briefing_names_decisions_cost_and_next) ... ok
+test_second_run_same_day_abstains_on_cap (test_engine.TestEngineDailyCap.test_second_run_same_day_abstains_on_cap) ... ok
+test_chain_verifies_after_appends (test_engine.TestLedger.test_chain_verifies_after_appends) ... ok
+test_completed_ids (test_engine.TestLedger.test_completed_ids) ... ok
+test_save_and_load_round_trip (test_engine.TestLedger.test_save_and_load_round_trip) ... ok
+test_tamper_detected (test_engine.TestLedger.test_tamper_detected) ... ok
+test_absolute_claims_flagged (test_engine.TestPolicy.test_absolute_claims_flagged) ... ok
+test_canon_gate_refuses_promotion_without_approval (test_engine.TestPolicy.test_canon_gate_refuses_promotion_without_approval) ... ok
+test_private_key_blocked (test_engine.TestPolicy.test_private_key_blocked) ... ok
+test_secret_pattern_blocked_without_leaking_value (test_engine.TestPolicy.test_secret_pattern_blocked_without_leaking_value) ... ok
+test_unreviewed_manuscript_needs_review (test_engine.TestPolicy.test_unreviewed_manuscript_needs_review) ... ok
+test_write_path_allowlist (test_engine.TestPolicy.test_write_path_allowlist) ... ok
+test_exhausted_returns_none (test_engine.TestQueue.test_exhausted_returns_none) ... ok
+test_mark_rejects_unknown_status (test_engine.TestQueue.test_mark_rejects_unknown_status) ... ok
+test_selects_first_queued (test_engine.TestQueue.test_selects_first_queued) ... ok
+test_skips_completed (test_engine.TestQueue.test_skips_completed) ... ok
+test_duplicate_title_detected (test_engine.TestRoles.test_duplicate_title_detected) ... ok
+test_ellie_requires_branch_label (test_engine.TestRoles.test_ellie_requires_branch_label) ... ok
+test_length_limit_enforced (test_engine.TestRoles.test_length_limit_enforced) ... ok
+test_review_flags_missing_sections (test_engine.TestRoles.test_review_flags_missing_sections) ... ok
+test_review_passes_well_formed_artifact (test_engine.TestRoles.test_review_passes_well_formed_artifact) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.003s
+
+OK
