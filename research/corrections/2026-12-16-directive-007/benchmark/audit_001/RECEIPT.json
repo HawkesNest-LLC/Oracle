@@ -1,0 +1,40 @@
+{
+ "audit": "OF-AUDIT-CLAUDE-001",
+ "date": "2026-12-16",
+ "source_commit": "50e6542d9eafff4f0881958d9bdb9ff152d326f9",
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "node": "v22.23.5",
+  "platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39"
+ },
+ "seeds": {
+  "recal001": 20261122,
+  "of_exp_002r": 20261216
+ },
+ "repository_writes": 0,
+ "paid_calls": 0,
+ "FCC-WIT-001B_executed": false,
+ "sha256": {
+  "README.md": "6e02f35c38b8d81eedeb251d713ce6b55f177bc22e278b562e26e623549b6d8f",
+  "RETURN_TO_REG.md": "fd8710c87b6a3ac3c436977f01b14580615f513cfc62f618470f7aa3b5b7c958",
+  "code/exact001.py": "ce4db10da6cef4647a2ccf883a8827e0ae320d2f6a81e6a3072a82cd35996c0e",
+  "code/exp002_identity.js": "3b8844979e99363fd8e6b6779df15e78aa21b798de84d5d636a8eda6cb5e9880",
+  "code/math_checks.py": "068f58e79a78f5d60afba3c0fcb62a25e02cab717624e40f7f4557d690591643",
+  "code/of_exp_002r.py": "a42d15f690ff05edbbdfa525097c8ba3033042c0f15ca2532456ada88a84be83",
+  "code/recal001.py": "791a7815243b3463cc79d2cac3ef7c3a03c1acb379ceb8d700c877340b40e3e0",
+  "code/refs.py": "9dc7a145188e2d4a5f49b6fe2f31adf96d1db0d9d282c00d72dd2c36aa716dc7",
+  "code/rerun.py": "bbb2e191cf2810ddb6733eb911c5c3327109dd746476bd4a8daea3f87b3c0457",
+  "code/zscores.py": "e9fa365487d08bd0c77927fd090cec4234ba39c61b09a21cf536f2b1e21835fc",
+  "out/exact001.txt": "0dcdeecb37efdb3374cf4dd4e8230141720c646a862eae34fd35d5744eb32fdf",
+  "out/exp002_identity.txt": "7527d77d4949f768e06f36136663ebc59f35e54975930b67a54d7ab509267c1c",
+  "out/fcc001a_rerun_results.json": "27a80982167196bdcf78b7bfbc77562abff1935d1208e00ed87ca90ecee5ce74",
+  "out/math_checks.txt": "f2f772f04d58ba0e811478bfc2f4212683cbd7bf34ae6e381be8a75f782336de",
+  "out/of_exp_002r.json": "ca80a7cd2e7432f407fad56bce621f5a944388ed4dc0a637b34ff03b1909d30a",
+  "out/of_exp_002r.txt": "f3b3db6b5915fd8fefb13bb2e1e0636219bff4253943a8949f3b519236cf6157",
+  "out/recal001.txt": "9eb92c8a956863c5ef9bf9b3b811c891d719418e722010c5ef74e2b69eb01d94",
+  "out/refs.txt": "99425f06aef09ad4ae49261b7c3603e8017158acb32c01b8cf38a0c3c9168f5a",
+  "out/rerun.txt": "b2c85a52ec8d69a659b42baca1943d7498e86c6cac7fde46489bc38ef6853a53",
+  "out/zscores.txt": "b31174ff06774af661de06bd1643d6fde38f4026ec24cd946075d00fa94127c9"
+ }
+}

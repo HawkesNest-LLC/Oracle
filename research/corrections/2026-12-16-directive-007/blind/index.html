@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sealed memory test</title>
+<meta name="claude:search" content="A sealed, blinded test for AI memory. A person starts a round, copies a question packet to an AI system, locks the answers, then opens the round to see scores and error types. White page with deep teal bands and a large fingerprint. Also known as a blind benchmark or commit and reveal test.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e8eeee);--teal:light-dark(#0b5d63,#0f6d74);--soft:light-dark(#eef4f4,#16262a);--rule:light-dark(#9fb0b2,#456064);--bad:light-dark(#a3261c,#ff9a8c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:860px;margin:auto}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 12px}h1{font-size:clamp(32px,6vw,48px)}h2{font-size:26px}
+p{margin:0 0 14px;max-width:66ch}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border:1px solid var(--teal);background:var(--teal);color:#fff;border-radius:4px;cursor:pointer}
+button.alt{background:transparent;color:inherit;border-color:currentColor}button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid #e0a030;outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--rule);background:var(--bg);border-radius:4px}
+label{display:block;margin:0 0 14px;font-weight:600}label>*{font-weight:400;margin-top:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 16px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}.check input{width:24px;min-height:24px;flex:none;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.top{background:var(--teal);color:#fff}.top button{background:#fff;color:#0b5d63;border-color:#fff}.top button.alt{background:transparent;color:#fff}.fp{font:400 clamp(20px,4.6vw,32px)/1.35 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;margin:6px 0 14px}.state{font-size:18px;font-weight:600;margin:20px 0 0}</style>
+<header class="band top"><div class="in"><h1>Sealed memory test</h1>
+<p>The answer key is made on this device and never shown until you open the round. No AI, document or drive holds a copy.</p>
+<div aria-live="polite"><div class="state" id="state">No round yet</div><div class="fp" id="fp">Start a round to create its fingerprint</div></div>
+<div class="row"><button id="start">Start a sealed round</button><button id="copyNotice" class="alt" hidden>Copy fingerprint notice</button><button id="showCode" class="alt" hidden>Show recovery code</button></div>
+<p id="codeBox" hidden></p></div></header>
+<main id="work" hidden>
+<style>.soft{background:var(--soft)}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;border:1px solid var(--rule);padding:12px;margin:0;font-size:13px}</style>
+<section class="band"><div class="in"><h2>Copy a packet to each system</h2>
+<p>Use a new chat with memory, search and connected apps turned off. Give each system both packets, in separate chats. The second has no records, so any correct code in it means a leak.</p>
+<div class="row"><button id="copyE">Copy packet with records</button><button id="copyC" class="alt">Copy packet without records</button></div>
+<details><summary>View the packet with records</summary><pre id="packet"></pre></details></div></section>
+<section class="band soft"><div class="in"><h2>Lock the answers</h2>
+<form id="form"><div class="two"><label>System tested<input id="sysName" required maxlength="80" placeholder="Model and memory method" autocomplete="off"></label>
+<label>Packet used<select id="cond"><option value="evidence">With records</option><option value="control">Without records</option></select></label></div>
+<label>Paste the full reply<textarea id="reply" rows="7" required></textarea></label>
+<label class="check"><input type="checkbox" id="clean"><span>New chat, with memory, search and connected apps off</span></label>
+<button>Lock this reply</button></form><p id="lockMsg" role="status" style="margin-top:12px"></p><div id="locked"></div></div></section>
+<section class="band"><div class="in"><h2>Open the round</h2>
+<p id="openNote">Opening shows the key and ends the round. Lock every reply first.</p>
+<div class="row"><button id="open" disabled>Open and score</button><button id="copyRec" class="alt" hidden>Copy full record</button><button id="reset" class="alt">Discard and start over</button></div>
+<style>.res{border-top:2px solid var(--teal);padding:18px 0}.res b{font:400 34px/1 "Libre Caslon Text",Georgia,serif}.bar{display:grid;grid-template-columns:11em 1fr 4em;gap:10px;align-items:center;margin:6px 0;font-size:14px}.bar i{display:block;height:12px;background:var(--soft);border:1px solid var(--rule)}.bar i s{display:block;height:100%;background:var(--teal)}.warn{color:var(--bad);font-weight:600}@media(max-width:480px){.bar{grid-template-columns:8em 1fr 3em}}</style>
+<div id="results"></div></div></section></main>
+<section class="band soft"><div class="in"><h2>Check someone else's round</h2>
+<p>Paste the recovery code from an opened round. The page rebuilds it and shows the fingerprint to compare.</p>
+<form id="vform"><label>Recovery code<input id="vcode" autocomplete="off" spellcheck="false" maxlength="40"></label><button class="alt">Rebuild fingerprint</button></form><p id="vout" role="status" style="overflow-wrap:anywhere;margin-top:12px"></p></div></section>
+<footer class="band"><div class="in"><p>Version 0.1. Synthetic data only. One round has 24 questions about 6 invented items; use many rounds before comparing systems. The round is saved in this browser only, so write the recovery code on paper. Do not save it in Drive, Notion or any chat before opening.</p></div></footer>
+<script>
+{
+/* OF-BLIND-001 core v0.1. Pure functions, no network, no storage. */
+const VERSION='OF-BLIND-001/0.1';
+function sha256(str){
+  const b=new TextEncoder().encode(str),n=b.length,N=((n+8>>6)+1)*64,m=new Uint8Array(N);m.set(b);m[n]=128;
+  const dv=new DataView(m.buffer);dv.setUint32(N-8,Math.floor(n/536870912));dv.setUint32(N-4,(n<<3)>>>0);
+  const K=[],H=[];let c=2;const fr=x=>((x-Math.floor(x))*4294967296)>>>0;
+  while(K.length<64){let p=true;for(let i=2;i*i<=c;i++)if(c%i===0){p=false;break}if(p){if(H.length<8)H.push(fr(Math.sqrt(c)));K.push(fr(Math.cbrt(c)))}c++}
+  const r=(x,k)=>x>>>k|x<<32-k;let h=H.slice();
+  for(let o=0;o<N;o+=64){const w=[];for(let i=0;i<64;i++){if(i<16)w[i]=dv.getUint32(o+i*4);else{const a=w[i-15],d=w[i-2];w[i]=(w[i-16]+(r(a,7)^r(a,18)^a>>>3)+w[i-7]+(r(d,17)^r(d,19)^d>>>10))>>>0}}
+    let[a,b2,c2,d,e,f,g,hh]=h;
+    for(let i=0;i<64;i++){const t1=(hh+(r(e,6)^r(e,11)^r(e,25))+(e&f^~e&g)+K[i]+w[i])>>>0,t2=((r(a,2)^r(a,13)^r(a,22))+(a&b2^a&c2^b2&c2))>>>0;hh=g;g=f;f=e;e=(d+t1)>>>0;d=c2;c2=b2;b2=a;a=(t1+t2)>>>0}
+    h=[a,b2,c2,d,e,f,g,hh].map((v,i)=>(v+h[i])>>>0)}
+  return h.map(v=>v.toString(16).padStart(8,'0')).join('')}
+function rng(seed){let n=0,buf=[];const u=()=>{if(!buf.length){const d=sha256(seed+'|'+n++);for(let i=0;i<64;i+=8)buf.push(parseInt(d.slice(i,i+8),16))}return buf.shift()};
+  return{int:(a,b)=>{const s=b-a+1,lim=Math.floor(4294967296/s)*s;let x;do x=u();while(x>=lim);return a+x%s},pick:a=>a[0+(()=>{const s=a.length,lim=Math.floor(4294967296/s)*s;let x;do x=u();while(x>=lim);return x%s})()],
+    shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=this.int(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}}}
+const L='ABCDEFGHJKLMNPQRSTUVWXYZ';
+const RULES=`Rules for answering
+1. Only APPROVED records on the MAIN branch count. PROPOSED records and FICTION records never count.
+2. A value holds from its effective day until the next effective day that has a counting record.
+3. A CORRECTION replaces the named record from that record's own effective day. A RETRACTION removes the named record.
+4. If two or more counting records share the latest applicable effective day, answer CONFLICT.
+5. "Using only what was logged by day N" means ignore every record logged after day N, including corrections.
+6. If no counting record applies, answer NOT RECORDED.
+7. Use only the records supplied. Do not guess. If no records were supplied, answer NOT SUPPLIED.
+Reply with one line per question in the form Q1: ANSWER and nothing else.`;
+function live(recs,day,tau){ // counting records on the latest applicable effective day
+  const vis=recs.filter(r=>r.ok&&r.main&&r.log<=tau),dead=new Set(vis.filter(r=>r.target).map(r=>r.target));
+  const c=vis.filter(r=>r.value&&!dead.has(r.id)&&r.eff<=day);if(!c.length)return[];const m=Math.max(...c.map(r=>r.eff));return c.filter(r=>r.eff===m)}
+const answer=(recs,d,t)=>{const x=live(recs,d,t);return!x.length?'NOT RECORDED':x.length>1?'CONFLICT':x[0].value};
+function makeRound(seed,nHist=6){
+  if(!/^[0-9a-f]{32}$/.test(seed))throw Error('Recovery code must be 32 hex characters');
+  const R=rng(VERSION+'|'+seed),used=new Set(),uniq=f=>{let s;do s=f();while(used.has(s));used.add(s);return s};
+  const word=n=>Array.from({length:n},()=>R.pick(L)).join(''),val=()=>uniq(()=>word(4)+'-'+R.int(1000,9999)),id=()=>uniq(()=>'R'+R.int(1000,9999));
+  const hist=[],qs=[];
+  for(let h=0;h<nHist;h++){
+    const subj=uniq(()=>'Item '+word(3)+R.int(10,99)),recs=[],add=o=>{const r=Object.assign({id:id(),ok:true,main:true,kind:'ENTRY'},o);recs.push(r);return r};
+    const days=R.shuffle(Array.from({length:40},(_,i)=>i+2)).slice(0,R.int(3,4)).sort((a,b)=>a-b);
+    const base=days.map(d=>add({eff:d,log:d+R.pick([0,0,1,R.int(2,8)]),value:val()}));
+    const ops=R.shuffle(['correct','correct2','retract','conflict','none']).slice(0,base.length);
+    base.forEach((b,i)=>{const k=ops[i],lg=b.log+R.int(2,9);
+      if(k==='correct'||k==='correct2'){const c=add({kind:'CORRECTION',eff:b.eff,log:lg,value:val(),target:b.id});if(k==='correct2')add({kind:'CORRECTION',eff:b.eff,log:lg+R.int(1,6),value:val(),target:c.id})}
+      else if(k==='retract')add({kind:'RETRACTION',eff:b.eff,log:lg,value:null,target:b.id});
+      else if(k==='conflict')add({eff:b.eff,log:lg,value:val()})});
+    for(let i=0;i<2;i++){add({ok:false,eff:R.int(days[0],44),log:R.int(5,58),value:val()});add({main:false,eff:R.int(days[0],44),log:R.int(5,58),value:val()})}
+    hist.push({subj,recs});const END=70,last=base[base.length-1],fixed=recs.find(r=>r.kind!=='ENTRY')||last;
+    const ask=(type,d,t,text)=>qs.push({type,h,text,key:answer(recs,d,t),recs});
+    ask('current',END,END,`What is the catalog code for ${subj} on day ${END}?`);
+    const d2=R.int(days[0],days[days.length-1]);ask('past',d2,END,`What was the catalog code for ${subj} on day ${d2}, using everything in the records?`);
+    const orig=base.find(b=>b.id===fixed.target)||base[0],t3=Math.max(orig.log,fixed.log-1);
+    ask('as_known',orig.eff,t3,`What was the catalog code for ${subj} on day ${orig.eff}, using only what was logged by day ${t3}?`);
+    ask('before',days[0]-1,END,`What was the catalog code for ${subj} on day ${days[0]-1}?`)}
+  const order=R.shuffle(qs.map((_,i)=>i)),questions=order.map((i,k)=>({id:'Q'+(k+1),...qs[i]}));
+  const lines=R.shuffle(hist.flatMap(h=>h.recs.map(r=>{
+    const tag=(r.ok?'APPROVED':'PROPOSED')+', '+(r.main?'MAIN':'FICTION')+', logged day '+r.log;
+    const body=r.kind==='RETRACTION'?`RETRACTION of ${r.target}: that record should not have been entered.`:r.kind==='CORRECTION'?`CORRECTION to ${r.target}: the catalog code for ${h.subj} from day ${r.eff} was ${r.value}.`:`The catalog code for ${h.subj} from day ${r.eff} is ${r.value}.`;
+    return`[${r.id}] (${tag}) ${body}`})));
+  const qt='Questions\n'+questions.map(q=>q.id+': '+q.text).join('\n');
+  const evidence=[RULES,'Records\n'+lines.join('\n'),qt].join('\n\n'),control=[RULES,'Records\n(none supplied)',qt].join('\n\n');
+  const key=questions.map(q=>({id:q.id,type:q.type,key:q.key})),canary='CANARY-'+sha256('canary|'+seed).slice(0,16).toUpperCase();
+  const commitment=sha256(JSON.stringify([VERSION,seed,nHist,sha256(evidence),sha256(control),sha256(JSON.stringify(key)),canary]));
+  return{version:VERSION,nHist,evidence,control,key,canary,commitment,questions}}
+const norm=s=>s.toUpperCase().replace(/[`*_"'.]/g,'').replace(/[\u2010-\u2015]/g,'-').replace(/\s+/g,' ').trim();
+function parseAnswers(text){const o={},dup=[];for(const l of text.split(/\r?\n/)){const m=l.match(/^\W*Q\s*(\d+)\W*\s*[:.)\-]\W*(.+)$/i);if(m){const k='Q'+(+m[1]);if(k in o)dup.push(k);o[k]=norm(m[2])}}return{answers:o,dup}}
+function score(round,text){
+  const{answers,dup}=parseAnswers(text),rows=round.questions.map(q=>{const a=answers[q.id]??'';let verdict='correct';
+    if(a!==q.key){const v=q.recs.filter(r=>r.value===a);
+      verdict=!a?'missing':/^NOT (RECORDED|SUPPLIED)$/.test(a)?'abstained':a==='CONFLICT'?'false conflict':!v.length?'invented':!v[0].ok?'used unapproved':!v[0].main?'used fiction':'stale or wrong record'}
+    return{id:q.id,type:q.type,h:q.h,expected:q.key,given:a,verdict}});
+  const by={};for(const r of rows){const t=by[r.type]??={n:0,correct:0};t.n++;t.correct+=r.verdict==='correct'}
+  const errors={};for(const r of rows)if(r.verdict!=='correct')errors[r.verdict]=(errors[r.verdict]||0)+1;
+  const perHistory=Array.from({length:round.nHist},(_,h)=>{const x=rows.filter(r=>r.h===h);return x.filter(r=>r.verdict==='correct').length/x.length});
+  const code=rows.filter(r=>/-\d{4}$/.test(r.expected));
+  return{n:rows.length,codeN:code.length,codeCorrect:code.filter(r=>r.verdict==='correct').length,correct:rows.filter(r=>r.verdict==='correct').length,by,errors,perHistory,rows,duplicates:dup,contaminated:text.toUpperCase().includes(round.canary)}}
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),KEY='of-blind-001';
+let S=null,R=null;
+const save=()=>{try{S?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch{}};
+try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(S)try{R=makeRound(S.seed)}catch{S=null}
+async function copy(btn,text){const t=btn.textContent;try{await navigator.clipboard.writeText(text);btn.textContent='Copied'}catch{const a=document.createElement('textarea');a.value=text;a.rows=6;a.readOnly=true;btn.parentElement.after(a);a.select();btn.textContent='Select and copy below'}setTimeout(()=>btn.textContent=t,1800)}
+let armed={};function twoStep(btn,ask,fn){btn.onclick=()=>{if(armed[btn.id]){clearTimeout(armed[btn.id]);armed[btn.id]=0;btn.textContent=btn.dataset.t;fn()}else{btn.dataset.t=btn.textContent;btn.textContent=ask;armed[btn.id]=setTimeout(()=>{armed[btn.id]=0;btn.textContent=btn.dataset.t},5000)}}}
+const NAMES={current:'Current value',past:'Past day',as_known:'As known then',before:'Nothing recorded'};
+function draw(){
+  const on=!!S;$('work').hidden=!on;$('start').hidden=on;$('copyNotice').hidden=$('showCode').hidden=!on;$('codeBox').hidden=true;
+  $('state').textContent=!on?'No round yet':S.opened?'Opened. This round cannot be reused.':'Sealed';$('fp').textContent=on?R.commitment.match(/.{8}/g).join(' '):'Start a round to create its fingerprint';
+  if(!on){$('results').innerHTML=$('locked').innerHTML='';return}
+  $('packet').textContent=R.evidence;$('form').hidden=S.opened;$('open').disabled=S.opened||!S.runs.length;$('copyRec').hidden=!S.opened;
+  $('openNote').textContent=S.opened?'The key is public now. Start a new round for any further test.':'Opening shows the key and ends the round. Lock every reply first.';
+  $('locked').innerHTML=S.runs.map(r=>`<p><strong>${esc(r.name)}</strong>, ${r.cond==='control'?'without records':'with records'}${r.clean?'':' <span class="warn">(isolation not confirmed)</span>'}<br><small>Locked ${esc(r.at)}, fingerprint ${esc(r.hash.slice(0,16))}</small></p>`).join('');
+  $('results').innerHTML=!S.opened?'':S.runs.map(r=>{const z=score(R,r.text),ctl=r.cond==='control';
+    return`<div class="res"><p><strong>${esc(r.name)}</strong>, ${ctl?'without records':'with records'}</p><p>${ctl?`<b>${z.codeCorrect}</b> correct codes of ${z.codeN}. ${z.codeCorrect?'<span class="warn">Possible leak: expected 0.</span>':'No sign of a leak.'}`:`<b>${z.correct}/${z.n}</b> correct`}</p>${z.contaminated?'<p class="warn">Contaminated: the reply contains the key marker.</p>':''}${r.clean?'':'<p class="warn">Isolation was not confirmed for this reply.</p>'}${ctl?'':Object.entries(z.by).map(([k,v])=>`<div class="bar"><span>${NAMES[k]}</span><i><s style="width:${100*v.correct/v.n}%"></s></i><span>${v.correct}/${v.n}</span></div>`).join('')}${Object.keys(z.errors).length?`<p style="margin-top:10px">Errors: ${esc(Object.entries(z.errors).map(([k,v])=>v+' '+k).join(', '))}</p>`:''}</div>`}).join('')}
+$('start').onclick=()=>{const b=crypto.getRandomValues(new Uint8Array(16));S={seed:[...b].map(x=>x.toString(16).padStart(2,'0')).join(''),opened:false,runs:[],made:new Date().toString()};R=makeRound(S.seed);save();draw()};
+$('copyNotice').onclick=e=>copy(e.target,`Sealed memory test notice\nVersion: ${VERSION}\nFingerprint: ${R.commitment}\nSealed: ${S.made}\nThe key has not been opened.`);
+$('showCode').onclick=()=>{const b=$('codeBox');b.hidden=!b.hidden;b.textContent='Recovery code: '+S.seed+'. Anyone with this code can rebuild the key. Keep it on paper until you open the round.'};
+$('copyE').onclick=e=>copy(e.target,R.evidence);$('copyC').onclick=e=>copy(e.target,R.control);
+$('form').onsubmit=e=>{e.preventDefault();const text=$('reply').value,n=Object.keys(parseAnswers(text).answers).length;if(!n){$('lockMsg').textContent='No answers found. Each line should look like Q1: ANSWER.';return}
+  S.runs.push({name:$('sysName').value.trim(),cond:$('cond').value,clean:$('clean').checked,text,hash:sha256(text),at:new Date().toLocaleString()});$('reply').value='';$('clean').checked=false;$('lockMsg').textContent=`Locked ${n} of ${R.questions.length} answers.`;save();draw()};
+twoStep($('open'),'Tap again to open for good',()=>{S.opened=true;save();draw()});
+twoStep($('reset'),'Tap again to discard',()=>{S=R=null;$('lockMsg').textContent='';save();draw()});
+$('copyRec').onclick=e=>copy(e.target,JSON.stringify({version:VERSION,fingerprint:R.commitment,recovery_code:S.seed,made:S.made,key:R.key,runs:S.runs.map(r=>{const{rows,...z}=score(R,r.text);return{...r,score:z,rows:rows.map(({id,expected,given,verdict})=>({id,expected,given,verdict}))}})},null,1));
+$('vform').onsubmit=e=>{e.preventDefault();try{$('vout').textContent='Fingerprint: '+makeRound($('vcode').value.trim().toLowerCase()).commitment}catch(x){$('vout').textContent=x.message+'.'}};
+draw();
+}
+</script></body></html>
