@@ -19,6 +19,9 @@ Start with Publication 006 for the unified architecture. Read 001 for the synthe
 
 Publication 001 reports a synthetic study; Publications 002–006 develop formal architectures and prospective experimental protocols. These are public research manuscripts, not a claim of journal peer review. Private family records are outside this library.
 
+## Errata and negative results
+Corrections to Publications 001–006, the status of the OF-EXP-002 pilot, and the negative results register are in [Directive 007 corrections](../corrections/2026-12-16-directive-007/README.md). The version 1.0 manuscripts are unchanged.
+
 ## Versioned snapshot
 All six manuscript files were read back at [commit 4b5dedaa](https://github.com/HawkesNest-LLC/Oracle/tree/4b5dedaa53c3f232ab25c2b6e0a8db332ed50639/research). The Git blob identifiers below identify the inspected versions.
 

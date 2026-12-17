@@ -1,0 +1,10 @@
+rolling_summary          {'current': [0.6005, 0.579, 0.621], 'past_day': [0.234, 0.2155, 0.2525], 'as_known_then': [0.0875, 0.075, 0.0995]}
+temporal                 {'current': [0.708, 0.6885, 0.7275], 'past_day': [0.718, 0.6965, 0.7355], 'as_known_then': [0.4715, 0.452, 0.4945]}
+bitemporal_sql           {'current': [1.0, 1.0, 1.0], 'past_day': [1.0, 1.0, 1.0], 'as_known_then': [1.0, 1.0, 1.0]}
+governed                 {'current': [1.0, 1.0, 1.0], 'past_day': [1.0, 1.0, 1.0], 'as_known_then': [1.0, 1.0, 1.0]}
+governed - corrections   {'current': [0.4995, 0.4775, 0.522], 'past_day': [0.534, 0.514, 0.555], 'as_known_then': [0.691, 0.6705, 0.7125]}
+governed - txtime        {'current': [1.0, 1.0, 1.0], 'past_day': [1.0, 1.0, 1.0], 'as_known_then': [0.6395, 0.6175, 0.661]}
+governed - approval      {'current': [0.301, 0.2825, 0.318], 'past_day': [0.451, 0.427, 0.471], 'as_known_then': [0.544, 0.5215, 0.566]}
+governed - branch        {'current': [0.31, 0.2905, 0.3285], 'past_day': [0.438, 0.417, 0.4575], 'as_known_then': [0.5325, 0.5105, 0.553]}
+governed - conflict      {'current': [0.8395, 0.8235, 0.854], 'past_day': [0.845, 0.827, 0.861], 'as_known_then': [0.8725, 0.8575, 0.8855]}
+governed vs SQL disagreements 0 of 6000

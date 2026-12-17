@@ -1,0 +1,8 @@
+archived ex  brier  exact 0.175185 observed 0.175706 z=+0.53
+archived ex  cost   exact 0.217188 observed 0.218250 z=+1.33
+archived ind brier  exact 0.212822 observed 0.212954 z=+0.09
+archived ind cost   exact 0.267188 observed 0.266710 z=-0.28
+REG js   ex  brier  exact 0.175185 observed 0.174751 z=-0.44
+REG js   ex  cost   exact 0.217188 observed 0.217525 z=+0.42
+REG js   ind brier  exact 0.212822 observed 0.211600 z=-0.81
+REG js   ind cost   exact 0.267188 observed 0.265635 z=-0.91

@@ -1,0 +1,27 @@
+moments shock 3/10 7/12 posteriors [0.2733050847457627, 0.125, 0.875, 0.7266949152542372]
+exact   {'brier': 0.1751853813559322, 'ece': 0.0, 'coverage': 0.2625, 'cost': 0.2171875, 'err': 0.234375}
+indep   {'brier': 0.21282249817384952, 'ece': 0.19368243243243244, 'coverage': 0.7375, 'cost': 0.2671875, 'err': 0.234375}
+majority {'brier': 0.179443359375, 'ece': 0.057421875, 'coverage': 1.0, 'cost': 0.234375, 'err': 0.234375}
+answer-always cost 0.234375 abstain-always cost 0.25
+threshold sweep (exact vs independence):
+  t=0.60 0.234375 0.234375
+  t=0.70 0.234375 0.234375
+  t=0.72 0.234375 0.2671875
+  t=0.75 0.2171875 0.2671875
+  t=0.80 0.2171875 0.2671875
+  t=0.90 0.25 0.2671875
+COPY kernel same marginal+correlation: (Fraction(3, 10), Fraction(7, 12)) posteriors [0.25254237288135595, 0.3, 0.7, 0.747457627118644]
+  exact {'brier': 0.19433898305084746, 'ece': 0.0, 'coverage': 0.0, 'cost': 0.25, 'err': 0.265} 
+  indep {'brier': 0.21811979547114682, 'ece': 0.13243243243243244, 'coverage': 0.7375, 'cost': 0.251875, 'err': 0.265} 
+  answer-always 0.265
+unanimous posterior by n, 001 kernel:
+  n=1 0.7000 copy kernel 0.7000
+  n=3 0.7267 copy kernel 0.7475
+  n=5 0.6723 copy kernel 0.7310
+  n=7 0.6110 copy kernel 0.7166
+  n=9 0.5460 copy kernel 0.7084
+  n=10 0.5127 copy kernel 0.7059
+  n=11 0.4794 copy kernel 0.7042
+  n=15 0.3505 copy kernel 0.7010
+  n=20 0.2168 copy kernel 0.7002
+006 toy: e=.125 independent n=3 0.997093023255814

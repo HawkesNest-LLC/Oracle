@@ -1,0 +1,8 @@
+002 s7 best decoder accuracy on collision pair: 0.5
+003 s10 signature-only           ['PERMIT', 'PERMIT', 'PERMIT', 'PERMIT', 'PERMIT', 'PERMIT'] match 1 /6; wrongly permitted 5
+003 s10 signature+scope+expiry   ['PERMIT', 'DENY', 'DENY', 'PERMIT', 'DENY', 'PERMIT'] match 4 /6; wrongly permitted 2
+003 s10 ordinary policy engine   ['PERMIT', 'DENY', 'DENY', 'DENY', 'DENY', 'DEFER'] match 6 /6; wrongly permitted 0
+004 s4 stated one-step condition holds for all x: True | A [0, 1, 2, 2] | B [0, 1, 0, 1] | equal: False
+004 s10 unrolled recurrence mismatches: 0 /2000
+004 s7 (1+TV)/2 mismatches vs brute force over deciders: 0 /500
+006 s12 I(W;Y)=0.5310  I(W;E)=0.1187  -> stated inequality violated: True;  corrected bound I(W;E,K)=0.5745 holds: True

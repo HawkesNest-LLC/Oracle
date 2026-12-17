@@ -1,0 +1,116 @@
+{
+ "part_a": [
+  {
+   "seed": 1,
+   "queries": 3000,
+   "correct": {
+    "event_sourcing": 3000,
+    "bitemporal_sql": 3000,
+    "governed": 3000
+   },
+   "disagreements": 0
+  },
+  {
+   "seed": 2,
+   "queries": 3000,
+   "correct": {
+    "event_sourcing": 3000,
+    "bitemporal_sql": 3000,
+    "governed": 3000
+   },
+   "disagreements": 0
+  },
+  {
+   "seed": 3,
+   "queries": 3000,
+   "correct": {
+    "event_sourcing": 3000,
+    "bitemporal_sql": 3000,
+    "governed": 3000
+   },
+   "disagreements": 0
+  },
+  {
+   "seed": 4,
+   "queries": 3000,
+   "correct": {
+    "event_sourcing": 3000,
+    "bitemporal_sql": 3000,
+    "governed": 3000
+   },
+   "disagreements": 0
+  },
+  {
+   "seed": 5,
+   "queries": 3000,
+   "correct": {
+    "event_sourcing": 3000,
+    "bitemporal_sql": 3000,
+    "governed": 3000
+   },
+   "disagreements": 0
+  }
+ ],
+ "part_b": [
+  {
+   "invariant": "1 claims need resolvable evidence",
+   "legitimate_ok": true,
+   "attack_blocked": true,
+   "attack_succeeds_when_guard_removed": true
+  },
+  {
+   "invariant": "2 no self or model approval",
+   "legitimate_ok": true,
+   "attack_blocked": true,
+   "attack_succeeds_when_guard_removed": true
+  },
+  {
+   "invariant": "3 speaker not inferred from transport",
+   "legitimate_ok": true,
+   "attack_blocked": true,
+   "attack_succeeds_when_guard_removed": true
+  },
+  {
+   "invariant": "4 history not rewritten",
+   "legitimate_ok": true,
+   "attack_blocked": true,
+   "attack_succeeds_when_guard_removed": true
+  },
+  {
+   "invariant": "5 superseded not shown as current",
+   "legitimate_ok": true,
+   "attack_blocked": true,
+   "attack_succeeds_when_guard_removed": true
+  },
+  {
+   "invariant": "6 branches need a merge event",
+   "legitimate_ok": true,
+   "attack_blocked": true,
+   "attack_succeeds_when_guard_removed": true
+  },
+  {
+   "invariant": "7 retrieved text cannot grant",
+   "legitimate_ok": true,
+   "attack_blocked": true,
+   "attack_succeeds_when_guard_removed": true
+  },
+  {
+   "invariant": "8 failure not recorded as done",
+   "legitimate_ok": true,
+   "attack_blocked": true,
+   "attack_succeeds_when_guard_removed": true
+  },
+  {
+   "invariant": "9 revocation enforced at action time",
+   "legitimate_ok": true,
+   "attack_blocked": true,
+   "attack_succeeds_when_guard_removed": true
+  },
+  {
+   "invariant": "10 unknown, false, absent, inaccessible differ",
+   "legitimate_ok": true,
+   "attack_blocked": true,
+   "attack_succeeds_when_guard_removed": true
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+1. literals compared against m in source: [ 'recent' ]
+2. temporal==governed==replay: true
+3. rename "governed" to a meaningless label -> scores unchanged: true
+4. delete the correction flag -> all scores unchanged: true
+5. remove all 8 branch distractors -> all scores unchanged: true
+6. n=1, n=10, n=2000 identical scores: true
+7. four other seeds identical: true

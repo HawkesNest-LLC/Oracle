@@ -1,0 +1,10 @@
+exact         brier 0.175706 cost 0.21825 coverage 0.25852
+empirical     brier 0.175712 cost 0.21825 coverage 0.25852
+independence  brier 0.212954 cost 0.26671 coverage 0.74148
+platt         brier 0.196422 cost 0.26671 coverage 0.74148
+isotonic      brier 0.179763 cost 0.23496 coverage 1.00000
+platt [0.2379 0.4045 0.5966 0.763 ] iso [0.2321 0.2321 0.7684 0.7684]
+empirical-exact: brier +0.000006 ±0.000016; cost +0.00000 ±0.00000
+independence-exact: brier +0.037249 ±0.001444; cost +0.04846 ±0.00369
+platt-exact: brier +0.020717 ±0.000910; cost +0.04846 ±0.00369
+isotonic-exact: brier +0.004058 ±0.000424; cost +0.01671 ±0.00336

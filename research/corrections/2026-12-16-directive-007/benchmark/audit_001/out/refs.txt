@@ -1,0 +1,10 @@
+papers/OF-MEM-002 9 entries; external author/standard name never appears in body: ['Saltzer, J. H., & Schroeder, M. D. (1975). The Protection of Informati']
+   mentions RR-CCS-003: False | confused deputy cited: n/a
+papers/OF-GOV-003 13 entries; external author/standard name never appears in body: ['Sandhu, R. S., Coyne, E. J., Feinstein, H. L., & Youman, C. E. (1996).', 'Birgisson, A., et al. (2014). Macaroons: Cookies with Contextual Cavea', 'Lodderstedt, T., et al. (2025). Best Current Practice for OAuth 2.0 Se', 'Rose, S., et al. (2020). Zero Trust Architecture. NIST SP 800-207. htt', 'W3C (2013). PROV-DM: The PROV Data Model. https://www.w3.org/TR/prov-d', 'Bai, Y., et al. (2022). Constitutional AI: Harmlessness from AI Feedba', 'Amershi, S., et al. (2019). Guidelines for Human-AI Interaction. CHI. ']
+   mentions RR-CCS-003: False | confused deputy cited: False
+papers/OF-IDR-004 13 entries; external author/standard name never appears in body: ['Cover, T. M., & Thomas, J. A. (2006). Elements of Information Theory, ', 'Schlegel, P., et al. (2024). Whole-brain annotation and multi-connecto', 'Wu, D., et al. (2024). LongMemEval. https://arxiv.org/abs/2410.10813', 'Gneiting, T., & Raftery, A. E. (2007). Strictly proper scoring rules, ', 'W3C (2013). PROV-DM. https://www.w3.org/TR/prov-dm/']
+   mentions RR-CCS-003: False | confused deputy cited: n/a
+papers/OF-LGI-005 13 entries; external author/standard name never appears in body: ['Cover, T. M., & Thomas, J. A. (2006). Elements of Information Theory. ', 'Gneiting, T., & Raftery, A. E. (2007). Strictly proper scoring rules, ', 'W3C (2013). PROV-DM. https://www.w3.org/TR/prov-dm/']
+   mentions RR-CCS-003: False | confused deputy cited: n/a
+papers/OF-RR-006 18 entries; external author/standard name never appears in body: ['Lewis, P., et al. (2020). Retrieval-Augmented Generation for Knowledge', 'Packer, C., et al. (2023). MemGPT: Towards LLMs as Operating Systems. ', 'Amershi, S., et al. (2019). Guidelines for Human-AI Interaction. CHI. ', 'Öhman, C., & Floridi, L. (2018). An ethical framework for the digital ']
+   mentions RR-CCS-003: False | confused deputy cited: False
