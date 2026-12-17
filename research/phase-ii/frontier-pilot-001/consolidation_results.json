@@ -1,0 +1,45 @@
+{
+  "bytes": {
+    "archive": 2692768,
+    "checkpoint_additional": 1238861,
+    "notes_additional": 110322
+  },
+  "corrected_queries": 5917,
+  "histories": 2000,
+  "kind": "exploratory deterministic synthetic",
+  "metrics": {
+    "event_replay": {
+      "accuracy": 1.0,
+      "correction_survival": 1.0,
+      "drift": 0.0,
+      "provenance": 1.0
+    },
+    "governed_checkpoint": {
+      "accuracy": 1.0,
+      "correction_survival": 1.0,
+      "drift": 0.0,
+      "provenance": 1.0
+    },
+    "last_arrival": {
+      "accuracy": 0.39670252,
+      "correction_survival": 0.31232043,
+      "drift": 0.60329748,
+      "provenance": 0.39670252
+    },
+    "temporal": {
+      "accuracy": 1.0,
+      "correction_survival": 1.0,
+      "drift": 0.0,
+      "provenance": 1.0
+    },
+    "value_only_notes": {
+      "accuracy": 1.0,
+      "correction_survival": 1.0,
+      "drift": 0.0,
+      "provenance": 0.0
+    }
+  },
+  "queries": 9947,
+  "seed": 20261216,
+  "tamper_rejected": 2000
+}
