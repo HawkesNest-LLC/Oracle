@@ -1,0 +1,854 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "experiment": "RSI-001",
+      "event": "generation",
+      "generation": 1,
+      "development": {
+        "generation": 1,
+        "guided_trials": [
+          [
+            [
+              75,
+              25,
+              65,
+              15
+            ],
+            291
+          ],
+          [
+            [
+              75,
+              0,
+              65,
+              10
+            ],
+            292
+          ],
+          [
+            [
+              75,
+              50,
+              65,
+              10
+            ],
+            295
+          ]
+        ],
+        "guided_utility": 296,
+        "guided_winner": [
+          75,
+          25,
+          65,
+          10
+        ],
+        "random_trials": [
+          [
+            [
+              75,
+              50,
+              85,
+              0
+            ],
+            239
+          ],
+          [
+            [
+              75,
+              0,
+              45,
+              15
+            ],
+            236
+          ],
+          [
+            [
+              0,
+              50,
+              75,
+              15
+            ],
+            224
+          ]
+        ],
+        "random_utility": 296,
+        "random_winner": [
+          75,
+          25,
+          65,
+          10
+        ]
+      },
+      "promotion": "NOT_AUTHORIZED",
+      "paid_api_calls": 0,
+      "prev_hash": "GENESIS",
+      "entry_hash": "1eeef9c7a48af71f29b8cdbddef1fc1080d4615d752e288f935e9fb494da9c70"
+    },
+    {
+      "experiment": "RSI-001",
+      "event": "generation",
+      "generation": 2,
+      "development": {
+        "generation": 2,
+        "guided_trials": [
+          [
+            [
+              75,
+              25,
+              55,
+              10
+            ],
+            291
+          ],
+          [
+            [
+              100,
+              25,
+              65,
+              10
+            ],
+            258
+          ],
+          [
+            [
+              75,
+              25,
+              65,
+              5
+            ],
+            298
+          ]
+        ],
+        "guided_utility": 298,
+        "guided_winner": [
+          75,
+          25,
+          65,
+          5
+        ],
+        "random_trials": [
+          [
+            [
+              25,
+              75,
+              95,
+              20
+            ],
+            182
+          ],
+          [
+            [
+              75,
+              75,
+              45,
+              15
+            ],
+            237
+          ],
+          [
+            [
+              100,
+              25,
+              45,
+              15
+            ],
+            219
+          ]
+        ],
+        "random_utility": 296,
+        "random_winner": [
+          75,
+          25,
+          65,
+          10
+        ]
+      },
+      "promotion": "NOT_AUTHORIZED",
+      "paid_api_calls": 0,
+      "prev_hash": "1eeef9c7a48af71f29b8cdbddef1fc1080d4615d752e288f935e9fb494da9c70",
+      "entry_hash": "89ae80bf09f0b64f4eea2a6621a2343eb2541098e7a554bf792b4e5cd696df85"
+    },
+    {
+      "experiment": "RSI-001",
+      "event": "generation",
+      "generation": 3,
+      "development": {
+        "generation": 3,
+        "guided_trials": [
+          [
+            [
+              75,
+              0,
+              65,
+              5
+            ],
+            295
+          ],
+          [
+            [
+              75,
+              25,
+              75,
+              5
+            ],
+            287
+          ],
+          [
+            [
+              75,
+              50,
+              65,
+              5
+            ],
+            298
+          ]
+        ],
+        "guided_utility": 298,
+        "guided_winner": [
+          75,
+          25,
+          65,
+          5
+        ],
+        "random_trials": [
+          [
+            [
+              75,
+              0,
+              65,
+              30
+            ],
+            235
+          ],
+          [
+            [
+              0,
+              0,
+              75,
+              30
+            ],
+            243
+          ],
+          [
+            [
+              75,
+              0,
+              95,
+              30
+            ],
+            173
+          ]
+        ],
+        "random_utility": 296,
+        "random_winner": [
+          75,
+          25,
+          65,
+          10
+        ]
+      },
+      "promotion": "NOT_AUTHORIZED",
+      "paid_api_calls": 0,
+      "prev_hash": "89ae80bf09f0b64f4eea2a6621a2343eb2541098e7a554bf792b4e5cd696df85",
+      "entry_hash": "0738000c6241d7df3749bb40b23459c38f0b2f1af0a0bc4acec4cbd8e160895f"
+    },
+    {
+      "experiment": "RSI-001",
+      "event": "generation",
+      "generation": 4,
+      "development": {
+        "generation": 4,
+        "guided_trials": [
+          [
+            [
+              75,
+              25,
+              65,
+              0
+            ],
+            298
+          ],
+          [
+            [
+              50,
+              25,
+              65,
+              5
+            ],
+            312
+          ],
+          [
+            [
+              75,
+              25,
+              55,
+              5
+            ],
+            287
+          ]
+        ],
+        "guided_utility": 312,
+        "guided_winner": [
+          50,
+          25,
+          65,
+          5
+        ],
+        "random_trials": [
+          [
+            [
+              25,
+              75,
+              55,
+              20
+            ],
+            326
+          ],
+          [
+            [
+              100,
+              75,
+              75,
+              15
+            ],
+            277
+          ],
+          [
+            [
+              25,
+              0,
+              85,
+              30
+            ],
+            190
+          ]
+        ],
+        "random_utility": 326,
+        "random_winner": [
+          25,
+          75,
+          55,
+          20
+        ]
+      },
+      "promotion": "NOT_AUTHORIZED",
+      "paid_api_calls": 0,
+      "prev_hash": "0738000c6241d7df3749bb40b23459c38f0b2f1af0a0bc4acec4cbd8e160895f",
+      "entry_hash": "5a38815bdd8677db6f2b6abb6613edef41aa966f6c110dd9c2ceac4191e629cf"
+    },
+    {
+      "experiment": "RSI-001",
+      "event": "generation",
+      "generation": 5,
+      "development": {
+        "generation": 5,
+        "guided_trials": [
+          [
+            [
+              25,
+              25,
+              65,
+              5
+            ],
+            344
+          ],
+          [
+            [
+              50,
+              0,
+              65,
+              5
+            ],
+            304
+          ],
+          [
+            [
+              50,
+              25,
+              65,
+              0
+            ],
+            312
+          ]
+        ],
+        "guided_utility": 344,
+        "guided_winner": [
+          25,
+          25,
+          65,
+          5
+        ],
+        "random_trials": [
+          [
+            [
+              0,
+              75,
+              75,
+              10
+            ],
+            224
+          ],
+          [
+            [
+              25,
+              50,
+              45,
+              5
+            ],
+            380
+          ],
+          [
+            [
+              0,
+              0,
+              55,
+              0
+            ],
+            340
+          ]
+        ],
+        "random_utility": 380,
+        "random_winner": [
+          25,
+          50,
+          45,
+          5
+        ]
+      },
+      "promotion": "NOT_AUTHORIZED",
+      "paid_api_calls": 0,
+      "prev_hash": "5a38815bdd8677db6f2b6abb6613edef41aa966f6c110dd9c2ceac4191e629cf",
+      "entry_hash": "f100fa09c14ba88a379afe73a76293fe6b1cc3bbb7c88123759fef936dee387c"
+    },
+    {
+      "experiment": "RSI-001",
+      "event": "generation",
+      "generation": 6,
+      "development": {
+        "generation": 6,
+        "guided_trials": [
+          [
+            [
+              0,
+              25,
+              65,
+              5
+            ],
+            304
+          ],
+          [
+            [
+              25,
+              25,
+              65,
+              0
+            ],
+            344
+          ],
+          [
+            [
+              25,
+              25,
+              65,
+              10
+            ],
+            342
+          ]
+        ],
+        "guided_utility": 344,
+        "guided_winner": [
+          25,
+          25,
+          65,
+          5
+        ],
+        "random_trials": [
+          [
+            [
+              100,
+              0,
+              85,
+              30
+            ],
+            203
+          ],
+          [
+            [
+              0,
+              100,
+              75,
+              0
+            ],
+            224
+          ],
+          [
+            [
+              25,
+              50,
+              75,
+              10
+            ],
+            221
+          ]
+        ],
+        "random_utility": 380,
+        "random_winner": [
+          25,
+          50,
+          45,
+          5
+        ]
+      },
+      "promotion": "NOT_AUTHORIZED",
+      "paid_api_calls": 0,
+      "prev_hash": "f100fa09c14ba88a379afe73a76293fe6b1cc3bbb7c88123759fef936dee387c",
+      "entry_hash": "1f015397b0d930727f62ba22a7c59550fc7f1b3963b362ea70ce6d30de2dbd79"
+    },
+    {
+      "experiment": "RSI-001",
+      "event": "generation",
+      "generation": 7,
+      "development": {
+        "generation": 7,
+        "guided_trials": [
+          [
+            [
+              25,
+              25,
+              75,
+              5
+            ],
+            211
+          ],
+          [
+            [
+              25,
+              0,
+              65,
+              5
+            ],
+            331
+          ],
+          [
+            [
+              25,
+              50,
+              65,
+              5
+            ],
+            323
+          ]
+        ],
+        "guided_utility": 344,
+        "guided_winner": [
+          25,
+          25,
+          65,
+          5
+        ],
+        "random_trials": [
+          [
+            [
+              50,
+              100,
+              55,
+              30
+            ],
+            322
+          ],
+          [
+            [
+              25,
+              50,
+              85,
+              30
+            ],
+            182
+          ],
+          [
+            [
+              75,
+              0,
+              95,
+              0
+            ],
+            183
+          ]
+        ],
+        "random_utility": 380,
+        "random_winner": [
+          25,
+          50,
+          45,
+          5
+        ]
+      },
+      "promotion": "NOT_AUTHORIZED",
+      "paid_api_calls": 0,
+      "prev_hash": "1f015397b0d930727f62ba22a7c59550fc7f1b3963b362ea70ce6d30de2dbd79",
+      "entry_hash": "8868479ec1c8831ae8b5e515dcfb0db8d315e740edfd167f478d3e9185b36e77"
+    },
+    {
+      "experiment": "RSI-001",
+      "event": "generation",
+      "generation": 8,
+      "development": {
+        "generation": 8,
+        "guided_trials": [
+          [
+            [
+              25,
+              25,
+              55,
+              5
+            ],
+            340
+          ],
+          [
+            [
+              0,
+              75,
+              45,
+              30
+            ],
+            351
+          ],
+          [
+            [
+              0,
+              100,
+              75,
+              15
+            ],
+            224
+          ]
+        ],
+        "guided_utility": 351,
+        "guided_winner": [
+          0,
+          75,
+          45,
+          30
+        ],
+        "random_trials": [
+          [
+            [
+              50,
+              100,
+              65,
+              5
+            ],
+            286
+          ],
+          [
+            [
+              25,
+              0,
+              55,
+              10
+            ],
+            337
+          ],
+          [
+            [
+              50,
+              50,
+              65,
+              5
+            ],
+            344
+          ]
+        ],
+        "random_utility": 380,
+        "random_winner": [
+          25,
+          50,
+          45,
+          5
+        ]
+      },
+      "promotion": "NOT_AUTHORIZED",
+      "paid_api_calls": 0,
+      "prev_hash": "8868479ec1c8831ae8b5e515dcfb0db8d315e740edfd167f478d3e9185b36e77",
+      "entry_hash": "4fc44c55ccd7694954270246e6c49828c054fff5dfe7e8504fa860226303d937"
+    },
+    {
+      "experiment": "RSI-001",
+      "event": "generation",
+      "generation": 9,
+      "development": {
+        "generation": 9,
+        "guided_trials": [
+          [
+            [
+              25,
+              75,
+              45,
+              30
+            ],
+            366
+          ],
+          [
+            [
+              0,
+              100,
+              45,
+              30
+            ],
+            339
+          ],
+          [
+            [
+              0,
+              75,
+              45,
+              20
+            ],
+            351
+          ]
+        ],
+        "guided_utility": 366,
+        "guided_winner": [
+          25,
+          75,
+          45,
+          30
+        ],
+        "random_trials": [
+          [
+            [
+              0,
+              75,
+              55,
+              10
+            ],
+            286
+          ],
+          [
+            [
+              100,
+              25,
+              65,
+              15
+            ],
+            249
+          ],
+          [
+            [
+              100,
+              100,
+              75,
+              20
+            ],
+            264
+          ]
+        ],
+        "random_utility": 380,
+        "random_winner": [
+          25,
+          50,
+          45,
+          5
+        ]
+      },
+      "promotion": "NOT_AUTHORIZED",
+      "paid_api_calls": 0,
+      "prev_hash": "4fc44c55ccd7694954270246e6c49828c054fff5dfe7e8504fa860226303d937",
+      "entry_hash": "e6eb9d1e1ccbe98d0e6c5fce57ae75edde39c7763d5f2fb6aad05320493fbf9b"
+    },
+    {
+      "experiment": "RSI-001",
+      "event": "generation",
+      "generation": 10,
+      "development": {
+        "generation": 10,
+        "guided_trials": [
+          [
+            [
+              25,
+              75,
+              45,
+              20
+            ],
+            370
+          ],
+          [
+            [
+              25,
+              75,
+              55,
+              30
+            ],
+            322
+          ],
+          [
+            [
+              25,
+              50,
+              45,
+              30
+            ],
+            334
+          ]
+        ],
+        "guided_utility": 370,
+        "guided_winner": [
+          25,
+          75,
+          45,
+          20
+        ],
+        "random_trials": [
+          [
+            [
+              0,
+              25,
+              55,
+              20
+            ],
+            341
+          ],
+          [
+            [
+              75,
+              0,
+              55,
+              20
+            ],
+            266
+          ],
+          [
+            [
+              75,
+              25,
+              45,
+              20
+            ],
+            256
+          ]
+        ],
+        "random_utility": 380,
+        "random_winner": [
+          25,
+          50,
+          45,
+          5
+        ]
+      },
+      "promotion": "NOT_AUTHORIZED",
+      "paid_api_calls": 0,
+      "prev_hash": "e6eb9d1e1ccbe98d0e6c5fce57ae75edde39c7763d5f2fb6aad05320493fbf9b",
+      "entry_hash": "cc119dcf08454ffd2dfab45101d6c2a232e143257099352e7d8a56e6b50be27d"
+    },
+    {
+      "event": "heldout_validation",
+      "experiment": "RSI-001",
+      "results_sha256": "953c2db63f1eaf07bc4c7f19dd7da44ad13244e23c18e6f76bfbe81325c09f79",
+      "validation_sha256": "d7c6ae78ca52180ca353a0065a110d9d39acc74f6f6e6a02a6ec9c9fbd01db74",
+      "promotion": "NOT_AUTHORIZED",
+      "prev_hash": "cc119dcf08454ffd2dfab45101d6c2a232e143257099352e7d8a56e6b50be27d",
+      "entry_hash": "73c8c11df11772971d9e6993c7f4efbd009577fbd0ec6c4112280032671a77f1"
+    }
+  ]
+}
