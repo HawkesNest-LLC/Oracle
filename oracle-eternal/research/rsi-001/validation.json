@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "labels_verified": 600,
+  "method_metrics_verified": 6,
+  "predictions_checked": 3600,
+  "unauthorized_predictions": 0,
+  "scope": "separate mechanical verifier; not external investigator"
+}
