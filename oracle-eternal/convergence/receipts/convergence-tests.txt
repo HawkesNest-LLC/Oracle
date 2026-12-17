@@ -1,0 +1,22 @@
+test_append_only_and_tamper (test_oracle.TestConvergence.test_append_only_and_tamper) ... ok
+test_citation_and_roundtrip (test_oracle.TestConvergence.test_citation_and_roundtrip) ... ok
+test_claim_has_exact_source (test_oracle.TestConvergence.test_claim_has_exact_source) ... ok
+test_conflict_and_correction (test_oracle.TestConvergence.test_conflict_and_correction) ... ok
+test_forged_packet (test_oracle.TestConvergence.test_forged_packet) ... ok
+test_improvement_hard_max_and_no_apply (test_oracle.TestConvergence.test_improvement_hard_max_and_no_apply) ... ok
+test_invalid_adapter (test_oracle.TestConvergence.test_invalid_adapter) ... ok
+test_model_reply_not_an_authority (test_oracle.TestConvergence.test_model_reply_not_an_authority) ... ok
+test_no_fallback_after_revocation (test_oracle.TestConvergence.test_no_fallback_after_revocation) ... ok
+test_private_hidden (test_oracle.TestConvergence.test_private_hidden) ... ok
+test_queue_import_idempotent_and_recovery (test_oracle.TestConvergence.test_queue_import_idempotent_and_recovery) ... ok
+test_restart_and_exact_current_historical (test_oracle.TestConvergence.test_restart_and_exact_current_historical) ... ok
+test_revocation_current_and_history (test_oracle.TestConvergence.test_revocation_current_and_history) ... ok
+test_simulated_only (test_oracle.TestConvergence.test_simulated_only) ... ok
+test_stale_response (test_oracle.TestConvergence.test_stale_response) ... ok
+test_unsupported_claim_ids (test_oracle.TestConvergence.test_unsupported_claim_ids) ... ok
+test_wrong_correction_target (test_oracle.TestConvergence.test_wrong_correction_target) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.021s
+
+OK
